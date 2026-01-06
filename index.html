@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileDrive - Document Library</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="logo">
+      <i class="fas fa-cloud"></i>
+      <span>FileDrive</span>
+    </div>
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search files..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <h1><i class="fas fa-file-alt"></i> Available Files</h1>
+    
+    <div class="filter-options">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="report">Reports</button>
+      <button class="filter-btn" data-filter="contract">Contracts</button>
+      <button class="filter-btn" data-filter="invoice">Invoices</button>
+      <button class="filter-btn" data-filter="other">Others</button>
+    </div>
+
+    <div class="files-grid" id="filesContainer">
+      <!-- Files will be added dynamically -->
+    </div>
+  </main>
+
+  <!-- Content Preview Modal -->
+  <div class="modal" id="previewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="previewTitle">Content Preview</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="content-preview" id="contentPreview">
+          <!-- File content will be displayed here -->
+        </div>
+        <div class="preview-actions">
+          <button class="btn-download-large" id="downloadPreviewBtn">
+            <i class="fas fa-download"></i> Download File
+          </button>
+          <button class="btn-close" onclick="closePreview()">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2023 FileDrive | Documents created using advanced PDF system</p>
+  </footer>
+
+  <script src="files-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
